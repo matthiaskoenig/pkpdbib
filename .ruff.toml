@@ -5,6 +5,10 @@ indent-width = 4
 # oldest supported version, see `project.requires-python`
 target-version = "py313"
 
+# Skip local tool workspaces even when a hook passes paths explicitly.
+extend-exclude = [".agents", ".claude", ".codex"]
+force-exclude = true
+
 
 [lint]
 # Pyflakes (`F`) and a subset of pycodestyle (`E`), plus:

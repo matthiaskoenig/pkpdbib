@@ -12,7 +12,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # a newer run supersedes the running one of the same pull request; a push is
+  # a group of its own and is never superseded
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || format('{0}-{1}-{2}', github.event_name, github.ref, github.sha) }}
   cancel-in-progress: true
 
 jobs:
@@ -26,18 +28,21 @@ jobs:
         with:
           persist-credentials: false
       - name: Install uv and set the python version
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: "0.13.4"
-          python-version: "3.14"
+          version: "0.14.0"
+          python-version: "3.13"
           enable-cache: true
           cache-python: true
+          # a cache of its own, saved only by develop, a pull request restores it
+          cache-suffix: ty
+          save-cache: ${{ github.ref == 'refs/heads/develop' }}
       - name: Type check with tox
         env:
           # render diagnostics as GitHub Actions workflow annotations
           TY_OUTPUT_FORMAT: github
           # the tools run with uvx are pinned, dependabot does not update them,
           # keep them equal to the versions in ci-cd.yml
-          TOX_VERSION: "4.64.5"
-          TOX_UV_VERSION: "1.36.0"
+          TOX_VERSION: "4.71.1"
+          TOX_UV_VERSION: "1.40.1"
         run: uvx --with "tox-uv==${TOX_UV_VERSION}" "tox@${TOX_VERSION}" -e ty
