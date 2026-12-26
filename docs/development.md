@@ -177,6 +177,10 @@ The API reference is rendered from the docstrings by [mkdocstrings](https://mkdo
 
 Docstrings are therefore the place to document functions and classes, the markdown files provide the narrative around them. Adding a module to the reference means adding such a page and an entry to `nav` in `zensical.toml`.
 
+### Brand
+
+The logo, the favicons, the colors and the fonts of the documentation are the identity shared with sbmlsim, sbmlutils and pkpdsim. The mark is a reference list of three entries, every entry an item with two lines of text, and one item is vermilion. The artwork in `docs/images/brand/` is rendered from the shared brand workspace with `uv run scripts/brand.py /path/to/brand` and never edited by hand, the palette and the self-hosted fonts are in `docs/stylesheets/`, and `overrides/` adds the icons to the head of every page and the mark of both color schemes to the header. `docs/images/favicon/` only keeps the old URL of the logo for pages which are already published.
+
 ### Included files
 
 `pymdownx.snippets` includes a file of `docs/` into a page, `--8<-- "path/in/docs.md"`, and fails the build for a file which does not exist. The `exclude` plugin in `zensical.toml` keeps `docs/superpowers/`, where coding agents write their design documents and plans, from becoming pages of a local build; the directory is gitignored, such documents are not part of the repository.

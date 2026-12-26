@@ -1,8 +1,11 @@
-![pkpdbib logo](https://github.com/matthiaskoenig/pkpdbib/raw/develop/docs/images/favicon/pkpdbib-100x100-300dpi.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/matthiaskoenig/pkpdbib/develop/docs/images/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/matthiaskoenig/pkpdbib/develop/docs/images/brand/logo.svg" width="304" height="96" alt="pkpdbib">
+</picture>
 
 # pkpdbib: python utilities for PK/PD literature
 [![GitHub Actions CI/CD Status](https://github.com/matthiaskoenig/pkpdbib/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/matthiaskoenig/pkpdbib/actions/workflows/ci-cd.yml)
-[![Documentation](https://img.shields.io/badge/docs-pkpdbib-008080.svg)](https://matthiaskoenig.github.io/pkpdbib)
+[![Documentation](https://img.shields.io/badge/docs-pkpdbib-1d2024.svg)](https://matthiaskoenig.github.io/pkpdbib)
 [![Version](https://img.shields.io/pypi/v/pkpdbib.svg)](https://pypi.org/project/pkpdbib/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/pkpdbib.svg)](https://pypi.org/project/pkpdbib/)
 [![MIT License](https://img.shields.io/pypi/l/pkpdbib.svg)](https://opensource.org/license/MIT)

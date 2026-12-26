@@ -40,4 +40,7 @@ a push to `develop` is never cancelled, uv caches packages and interpreters
 (saved only by `develop`), dependabot runs monthly. A release does not test
 again, the job `tested on develop` waits for the run of the tagged commit on
 `develop`. The other python versions and `lowest` run only locally.
+The brand (logo, favicons, palette, fonts) is shared with sbmlsim, sbmlutils and
+pkpdsim: `docs/images/brand/` (rendered by `scripts/brand.py`,
+never edited by hand), `docs/stylesheets/` and `overrides/`.
 Never commit API keys; examples read them from the environment.

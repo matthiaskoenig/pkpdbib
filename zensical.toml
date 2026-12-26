@@ -10,6 +10,8 @@ repo_url = "https://github.com/matthiaskoenig/pkpdbib"
 repo_name = "matthiaskoenig/pkpdbib"
 edit_uri = "edit/develop/docs/"
 
+extra_css = ["stylesheets/brand.css"]
+
 nav = [
   { "Home" = "index.md" },
   { "Installation" = "installation.md" },
@@ -29,8 +31,12 @@ nav = [
 
 [project.theme]
 language = "en"
-favicon = "images/favicon/favicon.ico"
-logo = "images/favicon/pkpdbib-100x100-300dpi.png"
+# the identity of pkpdbib (see Brand in docs/development.md): the mark, its favicons and the palette `custom`
+# of docs/stylesheets/brand.css; the fonts are self-hosted there, so the theme loads none
+custom_dir = "overrides"
+font = false
+favicon = "images/brand/favicon.ico"
+logo = "images/brand/mark.svg"
 features = [
   "content.action.edit",
   "content.code.annotate",
@@ -56,16 +62,16 @@ toggle.name = "Switch to light mode"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "teal"
-accent = "teal"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "teal"
-accent = "teal"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
@@ -78,9 +84,9 @@ icon = "fontawesome/brands/python"
 link = "https://pypi.org/project/pkpdbib/"
 
 # `docs/superpowers` holds the design documents and plans of coding agents,
-# gitignored and no pages
+# gitignored and no pages; the note of the logo kept at its old URL is no page either
 [project.plugins.exclude]
-glob = ["superpowers/*"]
+glob = ["superpowers/*", "images/favicon/README.md"]
 
 # API reference is rendered from the docstrings, see the `docs/api` pages
 [project.plugins.mkdocstrings]

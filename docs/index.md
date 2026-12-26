@@ -1,6 +1,7 @@
-# pkpdbib
+![pkpdbib](images/brand/logo.svg#only-light){ .brand-lockup width="304" height="96" }
+![pkpdbib](images/brand/logo-dark.svg#only-dark){ .brand-lockup width="304" height="96" }
 
-![pkpdbib logo](images/favicon/pkpdbib-100x100-300dpi.png){ align=left width=100 }
+# pkpdbib: python utilities for PK/PD literature
 
 `pkpdbib` is a collection of python utilities for working with pharmacokinetics/pharmacodynamics (PK/PD) literature and bibliographies. It supports the curation of the literature of [PK-DB](https://pk-db.com) and of the PK/PD models built on it.
 
