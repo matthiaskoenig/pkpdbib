@@ -127,6 +127,10 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
+# `--8<-- "path/in/docs.md"` includes a file of `docs`, a missing one fails the
+# build
+pymdownx.snippets.base_path = ["docs"]
+pymdownx.snippets.check_paths = true
 pymdownx.superfences = {}
 pymdownx.tabbed.alternate_style = true
 pymdownx.tasklist.custom_checkbox = true

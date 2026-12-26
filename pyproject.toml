@@ -10,12 +10,8 @@ readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [
-	{name="Matthias König", email="konigmatt@googlemail.com"}
-]
-maintainers = [
-	{name="Matthias König", email="konigmatt@googlemail.com"}
-]
+authors = [{ name = "Matthias König", email = "konigmatt@googlemail.com" }]
+maintainers = [{ name = "Matthias König", email = "konigmatt@googlemail.com" }]
 classifiers = [
 	"Development Status :: 4 - Beta",
 	"Intended Audience :: Science/Research",
@@ -40,23 +36,23 @@ keywords = [
 dependencies = [
 	"rich>=15.0.0",
 	"scidownl>=1.0.2",
-	"pyzotero>=1.15.2",
-	"polars>=1.44.2",
+	"pyzotero>=1.18.0",
+	"polars>=2.2.0",
 	# certifi via requests (scidownl): the emSign root CA of GHSA-6q48-6c7w-9gw2 removed
-	"certifi>=2026.10.19",
+	"certifi>=2026.11.20",
 ]
 
 [project.optional-dependencies]
 dev = [
-	"bump-my-version>=1.5.1",
-	"ruff>=0.16.9",
-	"pre-commit>=4.6.2",
-	"ty>=0.0.84",
-	"tox>=4.64.5",
-	"pytest>=9.1.1",
-	"pytest-cov>=7.1.0",
-	"zensical>=0.0.60",
-	"mkdocstrings-python>=2.0.8",
+	"bump-my-version>=1.8.8",
+	"ruff>=0.17.8",
+	"pre-commit>=4.7.0",
+	"ty>=1.5.0",
+	"tox>=4.71.1",
+	"tox-uv>=1.40.1",
+	"pytest>=9.2.0",
+	"zensical>=0.1.8",
+	"mkdocstrings-python>=2.0.12",
 ]
 
 [project.scripts]

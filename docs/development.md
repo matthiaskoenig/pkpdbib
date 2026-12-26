@@ -26,7 +26,7 @@ A pull request can only be merged once the four required checks are green:
 
 `tests` aggregates the test matrix into a single job, so the name of the required check stays the same when the matrix changes.
 
-Continuous integration is kept small: every workflow cancels its running build when a newer commit of the same branch or pull request arrives, uv caches the packages and the interpreters between runs, dependabot proposes its updates once a month, and the matrix tests only python 3.14. The other python versions and `lowest` are tested locally, see [Testing](#testing), before a pull request is opened.
+Continuous integration is kept small: a newer commit of a pull request cancels its running build, while a push to `develop` is never cancelled, so that every commit of `develop` has a complete run a release can rely on. uv caches the packages and the interpreters; only the runs of `develop` save the cache, a pull request restores the one of `develop`. Dependabot proposes its updates once a month, and the matrix tests only python 3.14. The other python versions and `lowest` are tested locally, see [Testing](#testing), before a pull request is opened.
 
 Further rules of a pull request:
 
@@ -68,12 +68,12 @@ cd pkpdbib
 A single sync creates the virtual environment in `.venv`, installs `pkpdbib` into it in editable mode and adds the complete tooling:
 
 ```bash
-uv sync --extra dev
+uv sync --locked --extra dev
 ```
 
 The environment is resolved from `uv.lock`, which is committed, so local development, including `uv run ty check`, and the documentation build use the same versions. The tox environments, i.e. the test matrix and the `ty` check of continuous integration, resolve from `pyproject.toml` and do not use the lock; the lower bounds in `pyproject.toml` are what a user of the library installs against. After changing a dependency in `pyproject.toml` run `uv lock`: the `documentation` workflow syncs with `uv sync --locked`, which fails when `pyproject.toml` and the lock disagree. `uv lock --upgrade` moves the lock to the newest releases.
 
-The `dev` extra contains everything used below, i.e., pytest, ruff, ty, tox, pre-commit, zensical and bump-my-version, so nothing has to be installed separately. The python version is taken from `.python-version` (currently 3.14); to work against the oldest supported version instead use `uv sync --extra dev --python 3.13`, which replaces the environment.
+The `dev` extra contains everything used below, i.e., pytest, ruff, ty, tox, tox-uv, pre-commit, zensical and bump-my-version, so nothing has to be installed separately. The python version is taken from `.python-version` (currently 3.14); to work against the oldest supported version instead use `uv sync --extra dev --python 3.13`, which replaces the environment.
 
 The tools are then run either with `uv run <command>`, which uses the environment without activating it, or from the activated environment:
 
@@ -158,7 +158,7 @@ The documentation is built with [Zensical](https://zensical.org/), the static si
 Build the site into `site/`:
 
 ```bash
-uv run zensical build --clean
+uv run zensical build --clean --strict
 ```
 
 For writing, the preview rebuilds on save:
@@ -177,12 +177,16 @@ The API reference is rendered from the docstrings by [mkdocstrings](https://mkdo
 
 Docstrings are therefore the place to document functions and classes, the markdown files provide the narrative around them. Adding a module to the reference means adding such a page and an entry to `nav` in `zensical.toml`.
 
+### Included files
+
+`pymdownx.snippets` includes a file of `docs/` into a page, `--8<-- "path/in/docs.md"`, and fails the build for a file which does not exist. The `exclude` plugin in `zensical.toml` keeps `docs/superpowers/`, where coding agents write their design documents and plans, from becoming pages of a local build; the directory is gitignored, such documents are not part of the repository.
+
 ### Files for agents { #files-for-agents }
 
 Agents and language models read markdown, not rendered html. `scripts/llms_txt.py` writes the files of the [llms.txt convention](https://llmstxt.org/) into the built site, i.e., [llms.txt](https://matthiaskoenig.github.io/pkpdbib/llms.txt) as an annotated index of all pages, [llms-full.txt](https://matthiaskoenig.github.io/pkpdbib/llms-full.txt) with the complete documentation in a single file, and the markdown of every page next to its html (`/pdfs.md` for `/pdfs/`). The markdown of the API reference is generated from the docstrings with `inspect`, since the pages themselves only contain the mkdocstrings directive.
 
 ```bash
-uv run zensical build --clean
+uv run zensical build --clean --strict
 uv run python scripts/llms_txt.py
 ```
 
@@ -207,7 +211,9 @@ A release is made from `develop`. Since `develop` only accepts pull requests, th
     git push origin x.y.z
     ```
 
-    Only a repository admin can push a tag, see `tag-creation.json`. This starts the `CI-CD` workflow, which runs the test matrix, builds the distributions in a job without write permissions (`build`), publishes them to [pypi](https://pypi.org/project/pkpdbib/) with attestations by trusted publishing from the `pypi` environment (`publish`), creates the GitHub release from `release-notes/x.y.z.md` (`github-release`) and fast-forwards `main` to the tagged commit (`sync-main`). Check the version before pushing, a tag cannot be moved or deleted afterwards.
+    Only a repository admin can push a tag, see `tag-creation.json`. This starts the `CI-CD` workflow. A release does not run the test matrix again: the push of the merged commit to `develop` ran it on exactly this tree, and the job `tested on develop` waits for that run and fails unless it succeeded (or if there is none, or the tag is not on `develop`), so the tag can be pushed right after the merge. Next to it the workflow builds the distributions in a job without write permissions (`build`); once both passed it publishes them to [pypi](https://pypi.org/project/pkpdbib/) with attestations by trusted publishing from the `pypi` environment (`publish`), creates the GitHub release from `release-notes/x.y.z.md` (`github-release`) and fast-forwards `main` to the tagged commit (`sync-main`). Check the version before pushing, a tag cannot be moved or deleted afterwards. If the run on `develop` failed, re-run its failed jobs and then those of the release.
+
+    The path of a release up to the upload can be tried without a tag: run the `CI-CD` workflow on `develop` by hand with `dry_run` (`gh workflow run ci-cd.yml --ref develop -f dry_run=true`), which runs `tested on develop` and `build` for the newest commit of `develop`, checks the release notes of the version of the package and publishes nothing.
 
 8. test the installation from pypi in a fresh environment:
 
